@@ -1,0 +1,58 @@
+// -----------------------------------------------------------------------------
+// This file contains all application-wide Sass variables.
+// -----------------------------------------------------------------------------
+
+/// Regular font family
+$primary-font: "Poppins", sans-serif;
+$secundary-font: "Merriweather", serif;
+
+/// Colors
+$background-color: #2b2d38;
+$alternative-color: #db2a6b;
+$light-gray: #464751;
+$subtitle-color: #ababab;
+$neutral-color: #ffffff;
+$color_transparent: rgba(255, 255, 255, 0.7);
+$black-color: hsl(210, 24%, 12%);
+$black-color-light: hsl(220, 24%, 15%);
+
+/// Breakpoints map
+$bp-tablet: 768px;
+$bp-tablet-horizontal: 1024px;
+$bp-desktop: 1200px;
+$bp-desktop-xl: 1440px;
+$bp-desktop-primary: 1900px;
+
+$tablet: $bp-tablet;
+$tablethorizontal: $bp-tablet-horizontal;
+$desktop: $bp-desktop;
+$desktop-xl: $bp-desktop-xl;
+$desktop-primary: $bp-desktop-primary;
+
+/// Relative or absolute URL where all assets are served from
+/// @type String
+/// @example scss - When using a CDN
+///   $base-url: 'https://cdn.example.com/assets/';
+$base-url: "/assets/" !default;
+
+///Fixed
+$header-height: 3.5rem;
+
+/*================ Font weight ==============*/
+$font-light: 200;
+$font-regular: 400;
+$font-semi-bold: 700;
+/* font size */
+$h1-font-size: 1.5rem;
+$normal-font-size: 0.938rem;
+
+/* z-index */
+$z-tooltip: 10;
+$z-fixed: 100;
+
+/* Responsive typography */
+@media screen and (min-width: 1150px) {
+  :root {
+    $norma-font-size: 1rem;
+  }
+}

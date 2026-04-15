@@ -1,0 +1,56 @@
+// -----------------------------------------------------------------------------
+// j
+// This file contains all styles related to the button component.
+// -----------------------------------------------------------------------------
+
+@use "../abstracts" as ab;
+.hero__buttom {
+  margin-bottom: 40px;
+  a {
+    text-decoration: none;
+    color: ab.$neutral-color;
+    display: inline-block;
+  }
+  @include ab.breakpoint(ab.$tablet) {
+    margin-bottom: 40px;
+  }
+  @include ab.breakpoint(ab.$desktop) {
+    margin-bottom: 140px;
+  }
+}
+
+.btn {
+  padding: 16px 40px;
+  background-color: ab.$alternative-color;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  transition: ease 0.6s;
+  &:hover {
+    background-color: ab.$neutral-color;
+    color: ab.$alternative-color;
+    backdrop-filter: blur(1);
+    box-shadow: 2px 2px 4px ab.$alternative-color;
+    transform: translate(5px);
+  }
+}
+
+.btn_1 {
+  padding: 16px 40px;
+  background-image: url("../../assets/arrow.svg");
+  background-repeat: no-repeat;
+  background-position: center right;
+  position: relative;
+  &:hover {
+    &::after {
+      position: absolute;
+      color: ab.$subtitle-color;
+      content: "";
+      height: 4px;
+      width: 40%;
+      background-color: ab.$alternative-color;
+      left: 40px;
+      bottom: 0;
+    }
+  }
+}

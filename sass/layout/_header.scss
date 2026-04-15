@@ -1,0 +1,202 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the header of the site/application.
+// -----------------------------------------------------------------------------
+
+@use "../abstracts" as ab;
+
+.header-principal {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-color: ab.$background-color;
+  box-shadow: 0 2px 16px hsla(220, 32%, 8%, 0.5);
+  z-index: ab.$z-fixed;
+  .container {
+    max-width: 1200px;
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  ul {
+    @include ab.reset-list();
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.nav-principal {
+  height: ab.$header-height;
+  img {
+    width: 50%;
+  }
+}
+
+.nav__burger,
+.nav__close {
+  color: ab.$neutral-color;
+}
+
+.nav__data {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.25rem;
+}
+
+.nav__toogle {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.nav__burger,
+.nav__close {
+  position: absolute;
+  width: max-content;
+  height: max-content;
+  inset: 0;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition:
+    opacity 0.1s,
+    transform 0.4s;
+}
+
+.nav__close {
+  opacity: 0;
+}
+
+/* Navegación para mobiles and tablet devices */
+@media screen and (max-width: ab.$desktop) {
+  .nav__menu {
+    position: absolute;
+    left: 0;
+    top: 2.5rem;
+    width: 100%;
+    height: calc(100vh - 3.5rem);
+    opacity: 0;
+    overflow: auto;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      top 0.4s,
+      opacity 0.3s;
+  }
+
+  .nav__menu::-webkit-scrollbar {
+    width: 0;
+  }
+
+  .nav__list {
+    background-color: ab.$background-color;
+    padding-top: 1rem;
+  }
+}
+
+.nav__link {
+  color: ab.$neutral-color;
+  font-weight: ab.$font-regular;
+  background-color: hsla(220, 30%, 8%, -0.7);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s;
+  position: relative;
+  &:hover,
+  &.active {
+    color: ab.$neutral-color;
+    &::before {
+      @include ab.breakpoint(ab.$desktop) {
+        position: absolute;
+        color: ab.$subtitle-color;
+        content: "";
+        height: 4px;
+        width: 40%;
+        background-color: ab.$alternative-color;
+        bottom: 10px;
+        transition: width 0.4s;
+      }
+    }
+  }
+}
+
+.nav__link:hover,
+&.active {
+  background-color: ab.$black-color-light;
+  color: ab.$subtitle-color;
+}
+
+/*Show menu */
+.show-menu {
+  opacity: 1;
+  top: 3.5rem;
+  pointer-events: initial;
+}
+
+/*Show icon*/
+.show-icon .nav__burger {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.show-icon .nav__close {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+/* Breakpoints */
+@media screen and (max-width: 340px) {
+  .container {
+    margin-inline: 1rem;
+  }
+
+  .nav__link {
+    padding-inline: 1rem;
+  }
+}
+
+/*For large devices */
+
+@media screen and (min-width: 1200px) {
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .nav-principal {
+    height: calc((ab.$header-height) + 2rem);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nav__toogle {
+    display: none;
+  }
+
+  .nav__list {
+    height: 100%;
+    display: flex;
+    column-gap: 3rem;
+  }
+
+  .nav__link {
+    height: 100%;
+    padding: 0;
+    justify-content: initial;
+    column-gap: 0.25rem;
+  }
+
+  .nav__link:hover {
+    background: transparent;
+  }
+}

@@ -1,0 +1,118 @@
+@use "../abstracts" as ab;
+
+section.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+  @include ab.breakpoint(ab.$tablet) {
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+  @include ab.breakpoint(ab.$desktop) {
+    flex-direction: row;
+  }
+}
+
+.hero__content {
+  @include ab.breakpoint(ab.$desktop) {
+    margin-top: 120px;
+  }
+}
+
+.main-principal {
+  .container {
+    max-width: 1200px;
+    width: 100%;
+    padding: 10px 20px;
+    @include ab.breakpoint(ab.$tablet) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    @include ab.breakpoint(ab.$desktop) {
+      flex-direction: column;
+    }
+  }
+
+  h1 {
+    margin-top: 80px;
+    font-family: ab.$secundary-font;
+    color: ab.$neutral-color;
+    font-weight: ab.$font-semi-bold;
+    max-width: 400px;
+
+    @include ab.breakpoint(ab.$tablet) {
+      margin-top: 20px;
+      max-width: 500px;
+      font-size: 42px;
+    }
+    @include ab.breakpoint(ab.$desktop) {
+      font-size: 60px;
+    }
+  }
+
+  p {
+    max-width: 400px;
+    color: ab.$subtitle-color;
+    font-size: ab.$font-regular;
+    margin-bottom: 40px;
+  }
+}
+
+.hero__image {
+  width: 350px;
+  display: flex;
+  margin-bottom: 40px;
+  @include ab.breakpoint(ab.$tablet) {
+    margin-top: 90px;
+    width: 70%;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    @include ab.breakpoint(ab.$tablet) {
+      width: 100%;
+    }
+  }
+}
+
+.hero__info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 10px;
+  &-item {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    @include ab.breakpoint(ab.$desktop) {
+      flex-wrap: nowrap;
+    }
+    img {
+      display: inline-block;
+      padding: 12px;
+      background-color: ab.$light-gray;
+      border-radius: 15px;
+    }
+    h3 {
+      margin: 0;
+      max-width: 80%;
+      font-size: 16px;
+      font-weight: ab.$font-semi-bold;
+      color: ab.$neutral-color;
+      text-align: center;
+      @include ab.breakpoint(ab.$desktop) {
+        text-align: left;
+        font-size: 14px;
+      }
+    }
+  }
+}
